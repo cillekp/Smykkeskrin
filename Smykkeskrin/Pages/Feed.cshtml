@@ -28,15 +28,31 @@
         <div class="row">
             @foreach (var feed in Model.Feeds)
             {
-                <div class="col-md-12 mb-3">
-                    <div class="card shadow-sm">
-                        <div class="card-body">
-                            <p class="card-text">@feed.Description</p>
-                            <div class="d-flex justify-content-between text-muted small">
+                <!-- col-md-4 giver 3 kasser ved siden af hinanden på store skærme -->
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 smykke-card">
+                        
+                        <!-- Billede eller pladsholder -->
+                        @if (!string.IsNullOrEmpty(feed.ImagePath))
+                        {
+                            <img src="@feed.ImagePath" alt="Smykke billede" class="card-img-top" />
+                        }
+                        else
+                        {
+                            <div class="card-img-placeholder">
+                                <span>IMAGE</span>
+                            </div>
+                        }
+
+                        <!-- Tekst og metadata -->
+                        <div class="card-body d-flex flex-column">
+                            <p class="card-text flex-grow-1">@feed.Description</p>
+                            <div class="d-flex justify-content-between small mt-3 pt-2 border-top border-dark-subtle">
                                 <span>Oprettet af: <strong>@feed.UserName</strong></span>
-                                <span>Oprettet: @feed.CreatedOn.ToString("dd-MM-yyyy HH:mm")</span>
+                                <span>@feed.CreatedOn.ToString("dd-MM-yyyy")</span>
                             </div>
                         </div>
+
                     </div>
                 </div>
             }
@@ -48,4 +64,5 @@
             Der er ikke oprettet nogen opslag i feedet endnu. Vær den første til at skrive noget!
         </div>
     }
+
 </div>

@@ -20,10 +20,10 @@ namespace Smykkeskrin.Repo
             var feeds = new List<Feed>();
             // HER ER ÆNDRINGEN: Tilføjet INNER JOIN og u.Username
             string query = @"
-                SELECT f.postId, f.Description, f.CreatedOn, f.UserId, u.Username 
-                FROM feed f
-                INNER JOIN Users u ON f.UserId = u.Id
-                ORDER BY f.CreatedOn DESC";
+            SELECT f.postId, f.Description, f.CreatedOn, f.UserId, u.Username, f.ImagePath 
+            FROM feed f
+            INNER JOIN Users u ON f.UserId = u.Id
+            ORDER BY f.CreatedOn DESC";
 
             using (var connection = new SqlConnection(_connectionString))
             {
@@ -41,7 +41,8 @@ namespace Smykkeskrin.Repo
                                 CreatedOn = reader.GetDateTime(reader.GetOrdinal("CreatedOn")),
                                 UserId = reader.GetInt32(reader.GetOrdinal("UserId")),
                                 // HER ER ÆNDRINGEN: Læser Username ind i modellen
-                                UserName = reader.IsDBNull(reader.GetOrdinal("Username")) ? "Ukendt" : reader.GetString(reader.GetOrdinal("Username"))
+                                UserName = reader.IsDBNull(reader.GetOrdinal("Username")) ? "Ukendt" : reader.GetString(reader.GetOrdinal("Username")),
+                                ImagePath = reader.IsDBNull(reader.GetOrdinal("ImagePath")) ? null : reader.GetString(reader.GetOrdinal("ImagePath"))
                             });
                         }
                     }
@@ -55,10 +56,10 @@ namespace Smykkeskrin.Repo
             Feed feed = null;
             // HER ER ÆNDRINGEN OGSÅ: Tilføjet INNER JOIN her for en sikkerheds skyld
             string query = @"
-                SELECT f.postId, f.Description, f.CreatedOn, f.UserId, u.Username 
-                FROM feed f
-                INNER JOIN Users u ON f.UserId = u.Id
-                WHERE f.postId = @postId";
+            SELECT f.postId, f.Description, f.CreatedOn, f.UserId, u.Username, f.ImagePath 
+            FROM feed f
+            INNER JOIN Users u ON f.UserId = u.Id
+            ORDER BY f.CreatedOn DESC";
 
             using (var connection = new SqlConnection(_connectionString))
             {
@@ -76,7 +77,8 @@ namespace Smykkeskrin.Repo
                                 Description = reader.IsDBNull(reader.GetOrdinal("Description")) ? string.Empty : reader.GetString(reader.GetOrdinal("Description")),
                                 CreatedOn = reader.GetDateTime(reader.GetOrdinal("CreatedOn")),
                                 UserId = reader.GetInt32(reader.GetOrdinal("UserId")),
-                                UserName = reader.IsDBNull(reader.GetOrdinal("Username")) ? "Ukendt" : reader.GetString(reader.GetOrdinal("Username"))
+                                UserName = reader.IsDBNull(reader.GetOrdinal("Username")) ? "Ukendt" : reader.GetString(reader.GetOrdinal("Username")),
+                                ImagePath = reader.IsDBNull(reader.GetOrdinal("ImagePath")) ? null : reader.GetString(reader.GetOrdinal("ImagePath"))
                             };
                         }
                     }
@@ -92,7 +94,9 @@ namespace Smykkeskrin.Repo
                 feed.CreatedOn = DateTime.Now;
             }
 
-            string query = "INSERT INTO feed (Description, CreatedOn, UserId) OUTPUT INSERTED.postId VALUES (@Description, @CreatedOn, @UserId)";
+                                                                                                            
+            string query = "INSERT INTO feed (Description, CreatedOn, UserId, ImagePath) OUTPUT INSERTED.postId VALUES (@Description, @CreatedOn, @UserId, @ImagePath)";
+            
 
             using (var connection = new SqlConnection(_connectionString))
             {
@@ -101,6 +105,7 @@ namespace Smykkeskrin.Repo
                     command.Parameters.AddWithValue("@Description", (object)feed.Description ?? DBNull.Value);
                     command.Parameters.AddWithValue("@CreatedOn", feed.CreatedOn);
                     command.Parameters.AddWithValue("@UserId", feed.UserId);
+                    command.Parameters.AddWithValue("@ImagePath", (object)feed.ImagePath ?? DBNull.Value);
 
                     connection.Open();
                     int newId = (int)command.ExecuteScalar();

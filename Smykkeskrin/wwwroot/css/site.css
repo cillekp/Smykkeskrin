@@ -134,3 +134,38 @@ body {
     object-fit: cover;
     display: block;
 }
+
+/* VIP feed med inspiration fra Pinterest */
+.smykke-card {
+    background-color: #9f856e !important; /* Den mørke farve */
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+    /* Sørg for at billederne fylder toppen pænt ud */
+    .smykke-card .card-img-top {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+    }
+
+/* Pladsholder-boks når et opslag ikke har et billede endnu */
+.card-img-placeholder {
+    background-color: #866d57; /* En dybere nuance af kort-farven til pladsholderen */
+    height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #fff;
+    letter-spacing: 2px;
+}
+
+/* Tekstfarver inde i kortet */
+.smykke-card .card-text,
+.smykke-card .small,
+.smykke-card strong {
+    color: #000000 !important;
+}

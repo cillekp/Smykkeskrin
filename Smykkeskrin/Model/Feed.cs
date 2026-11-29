@@ -11,6 +11,7 @@ namespace Smykkeskrin.model
         public DateTime CreatedOn { get; set; }
         public int UserId { get; set; }
         public string UserName { get; set; } = string.Empty;
+        public string? ImagePath { get; set; } 
 
 
         public string FormattedCreatedOn => CreatedOn.ToString("d. MMMM yyyy, kl. HH:mm");
