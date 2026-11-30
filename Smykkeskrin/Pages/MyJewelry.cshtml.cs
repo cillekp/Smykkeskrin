@@ -30,7 +30,7 @@ public class MyJewelry : PageModel
         }
         CurrentUsername = username;
         
-        MyJewleryList = _jewleryService.GetJewelryByUserId(userId.Value);
+        MyJewleryList = _jewleryService.GetJewleryByUserId(userId.Value);
 
         return Page();
     }

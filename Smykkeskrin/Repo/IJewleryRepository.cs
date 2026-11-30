@@ -17,8 +17,10 @@ public interface IJewleryRepository
     List<Jewlery> GetJewleries();
     
     Jewlery GetJewleryById(string jewleryId);
+
+    void AddJewleryToUser(int userId, int jewelryId);
     
-    
-    
-    
+    List<Jewlery> GetJewleryByUserId(int userId);
+
+
 }

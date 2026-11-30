@@ -92,6 +92,10 @@ public class JewleryService
     {
         throw new NotImplementedException();
     }
+    public List<Jewlery> GetJewleryByUserId(int userId)
+    {
+        return _jewleryRepository.GetJewleryByUserId(userId);
+    }
 }
    
     
