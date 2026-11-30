@@ -4,7 +4,6 @@ using Microsoft.Data.SqlClient;
 using Smykkeskrin.model;
 using Smykkeskrin.Model;
 using Smykkeskrin.Pages;
-using Smykkeskrin.model;
 
 namespace Smykkeskrin.Repo;
 
@@ -15,6 +14,11 @@ public class JewleryRepository : IJewleryRepository
     {
         _connectionstring = configuration.GetConnectionString("DefaultConnection");
     }
+    public void AddJewleryToUser(Jewlery jewlery)
+    {
+        throw new NotImplementedException();
+    }
+
     public void AddJewlery(Jewlery jewlery)
     {
         throw new NotImplementedException();
