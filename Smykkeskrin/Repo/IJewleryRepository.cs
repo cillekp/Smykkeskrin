@@ -22,5 +22,7 @@ public interface IJewleryRepository
     
     List<Jewlery> GetJewleryByUserId(int userId);
 
+    void RemoveJewleryFromUser(int userId, int jewleryId);
+
 
 }

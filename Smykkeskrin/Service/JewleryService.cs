@@ -96,6 +96,12 @@ public class JewleryService
     {
         return _jewleryRepository.GetJewleryByUserId(userId);
     }
+    
+    public void RemoveJewleryFromUser(int userId, int jewleryId)
+    {
+        _jewleryRepository.RemoveJewleryFromUser(userId, jewleryId);
+    }
+    
 }
    
     

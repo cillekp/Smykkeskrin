@@ -127,7 +127,21 @@ public class JewleryRepository : IJewleryRepository
         }
         return userJewleries;
     }
-    
-    
-    
+
+    public void RemoveJewleryFromUser(int userId, int jewleryId)
+    {
+        string sql = "DELETE FROM UserJewlery WHERE UserId = @userId AND Jewleryid = @jewleryId";
+
+        using (SqlConnection connection = new SqlConnection(_connectionstring))
+        {
+            using (SqlCommand command = new SqlCommand(sql, connection))
+            {
+                command.Parameters.AddWithValue("@userId", userId);
+                command.Parameters.AddWithValue("@jewleryId", jewleryId);
+
+                connection.Open();
+                command.ExecuteNonQuery();
+            }
+        }
+    }
 }
