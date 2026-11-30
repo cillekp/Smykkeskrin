@@ -87,6 +87,11 @@ public class JewleryService
 
         _jewleryRepository.DeleteJewlery(jewlery);
     }
+
+    public void AddJewleryToUser(int userId, int jewelryId)
+    {
+        throw new NotImplementedException();
+    }
 }
    
     

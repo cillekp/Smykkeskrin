@@ -19,4 +19,6 @@ public interface IJewleryRepository
     Jewlery GetJewleryById(string jewleryId);
     
     
+    
+    
 }
