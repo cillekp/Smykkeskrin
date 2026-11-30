@@ -35,7 +35,20 @@ public class MyJewelry : PageModel
         return Page();
     }
     
-    
+    public IActionResult OnPostRemove(int jewleryId)
+    {
+        // 1. Tjek hvem der er logget ind via Session
+        int? userId = HttpContext.Session.GetInt32("UserId");
+
+        if (userId == null)
+        {
+            return RedirectToPage("/Login");
+        }
+        
+        _jewleryService.RemoveJewleryFromUser(userId.Value, jewleryId);
+        
+        return RedirectToPage();
+    }
     
     
 }

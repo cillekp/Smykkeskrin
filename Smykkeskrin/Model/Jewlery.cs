@@ -40,7 +40,8 @@ public enum JewleryType
         earring,        
         bracelet,       
         necklace,       
-        diverse         
+        diverse,
+        ring
     }                       
   
   
