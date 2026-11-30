@@ -17,9 +17,11 @@ public class MyJewelry : PageModel
     }
     public string CurrentUsername { get; set; }
     public List<Jewlery> MyJewleryList { get; set; } = new List<Jewlery>();
+    public Jewlery.JewleryType? SelectedType { get; set; }
+    
     
     // IActionResult fordi vi ikke bare viser siden uden at stille spørgsmål (redirect)
-    public IActionResult OnGet()
+    public IActionResult OnGet(Jewlery.JewleryType? type = null)
     {
         int? userId = HttpContext.Session.GetInt32("UserId");
         string? username = HttpContext.Session.GetString("Username");
@@ -29,9 +31,15 @@ public class MyJewelry : PageModel
             return RedirectToPage("/Login");
         }
         CurrentUsername = username;
+        SelectedType = type;
         
         MyJewleryList = _jewleryService.GetJewleryByUserId(userId.Value);
 
+        if (type != null)
+        {
+            MyJewleryList = MyJewleryList.Where(j => j.Type == type).ToList();
+        }
+        
         return Page();
     }
     

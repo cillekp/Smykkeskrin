@@ -1,19 +1,135 @@
 @page
+@using Smykkeskrin.Model
 @model Smykkeskrin.Pages.MyJewelry
 
 @{
+    Layout = "_Layout";
     ViewData["Titel"]= "Mit Smykkeskrin";
 }
 
-<!DOCTYPE html>
 
-<html>
-<head>
-    <title></title>
-</head>
-<body>
-<div>
-    
+<div class="container py-5">
+
+    <!-- TOP: OVERSKRIFT TIL VENSTRE + KATEGORI-FANER TIL HØJRE -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end border-bottom border-dark pb-3 mb-5">
+        <div>
+            <h1 class="fw-normal mb-1" style="font-family: 'Georgia', serif; font-size: 2.1rem;">
+                Velkommen, @Model.CurrentUsername
+            </h1>
+            <p class="small text-muted mb-0">
+                @if (Model.SelectedType == null)
+                {
+                    <span>Du har @Model.MyJewleryList.Count @(Model.MyJewleryList.Count == 1 ? "smykke" : "smykker") i dit skrin</span>
+                }
+                else
+                {
+                    <span>Du har @Model.MyJewleryList.Count @(Model.MyJewleryList.Count == 1 ? "smykke" : "smykker") af denne type</span>
+                }
+            </p>
+        </div>
+
+        <nav class="d-flex flex-wrap gap-4 mt-3 mt-md-0" style="position: relative; z-index: 10;">
+            <a asp-route-type="" 
+               class="text-dark @(Model.SelectedType == null ? "fw-bold text-decoration-underline" : "text-decoration-none opacity-75")">
+                Alle
+            </a>
+
+            <a asp-route-type="@Jewlery.JewleryType.ring" 
+               class="text-dark @(Model.SelectedType == Jewlery.JewleryType.ring ? "fw-bold text-decoration-underline" : "text-decoration-none opacity-75")">
+                Ringe
+            </a>
+
+            <a asp-route-type="@Jewlery.JewleryType.earring" 
+               class="text-dark @(Model.SelectedType == Jewlery.JewleryType.earring ? "fw-bold text-decoration-underline" : "text-decoration-none opacity-75")">
+                Øreringe
+            </a>
+
+            <a asp-route-type="@Jewlery.JewleryType.necklace" 
+               class="text-dark @(Model.SelectedType == Jewlery.JewleryType.necklace ? "fw-bold text-decoration-underline" : "text-decoration-none opacity-75")">
+                Halskæder
+            </a>
+
+            <a asp-route-type="@Jewlery.JewleryType.bracelet" 
+               class="text-dark @(Model.SelectedType == Jewlery.JewleryType.bracelet ? "fw-bold text-decoration-underline" : "text-decoration-none opacity-75")">
+                Armbånd
+            </a>
+
+            <a asp-route-type="@Jewlery.JewleryType.diverse" 
+               class="text-dark @(Model.SelectedType == Jewlery.JewleryType.diverse ? "fw-bold text-decoration-underline" : "text-decoration-none opacity-75")">
+                Diverse
+            </a>
+        </nav>
+
+    </div>
+
+    <!-- HOVEDINDHOLD: VENSTRE (Tegning uden firkant) OG HØJRE (Smykker) -->
+    <div class="row g-5 align-items-start">
+
+        <!-- VENSTRE SIDE -->
+        <div class="col-lg-4 text-center">
+            @if (Model.SelectedType == Jewlery.JewleryType.ring)
+            {
+                <img src="~/images/sketch.png" alt="hånd" class="img-fluid mb-3" style="max-height: 360px; mix-blend-mode: multiply;" />
+                <p class="small text-muted">Prøv på hånd (kommer snart)</p>
+            }
+            
+            else if (Model.SelectedType == Jewlery.JewleryType.earring)
+            {
+                <img src="~/images/ear.png" alt="Øre" class="img-fluid mb-3" style="max-height: 360px; mix-blend-mode: multiply;" />
+                <p class="small text-muted">Prøv på øre (kommer snart)</p>
+            }
+            else if (Model.SelectedType == Jewlery.JewleryType.necklace)
+            {
+                <img src="~/images/neck.png" alt="Hals" class="img-fluid mb-3" style="max-height: 360px; mix-blend-mode: multiply;" />
+                <p class="small text-muted">Prøv på hals (kommer snart)</p>
+            }
+            else if (Model.SelectedType == Jewlery.JewleryType.bracelet)
+            {
+                <img src="~/images/arm.png" alt="Håndled" class="img-fluid mb-3" style="max-height: 360px; mix-blend-mode: multiply;" />
+                <p class="small text-muted">Prøv på håndled (kommer snart)</p>
+            }
+            else
+            {
+                <img src="~/images/body.png" alt="krop" class="img-fluid mb-3" style="max-height: 360px; mix-blend-mode: multiply;" />
+                <p class="small text-muted">Prøv på krop (kommer snart)</p>
+            }
+        </div>
+
+        <!-- HØJRE SIDE -->
+        <div class="col-lg-8">
+            @if (Model.MyJewleryList.Count == 0)
+            {
+                <div class="text-center py-5">
+                    <p class="text-muted mb-3">Du har ingen smykker i denne kategori endnu.</p>
+                    <a asp-page="/CatalogJewlery" class="btn btn-taupe px-4">Udforsk kataloget</a>
+                </div>
+            }
+            else
+            {
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    @foreach (var jewlery in Model.MyJewleryList)
+                    {
+                        <div class="col text-center">
+                            <img src="@jewlery.ImgPth" alt="@jewlery.Name" class="img-fluid w-100 mb-3" style="aspect-ratio: 3/4; object-fit: cover;" />
+                            
+                            <div class="text-uppercase" style="font-family: 'Georgia', serif; letter-spacing: 0.04em;">
+                                @jewlery.Name
+                            </div>
+                            <div class="small text-muted mb-2">
+                                @jewlery.Material
+                            </div>
+
+                            <form method="post" asp-page-handler="Remove">
+                                <input type="hidden" name="jewleryId" value="@jewlery.Jewleryid" />
+                                <button type="submit" class="btn btn-link btn-sm text-dark text-decoration-underline p-0">
+                                    Fjern fra skrin
+                                </button>
+                            </form>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+    </div>
 </div>
-</body>
-</html>

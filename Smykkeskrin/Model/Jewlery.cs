@@ -37,11 +37,11 @@ public class Jewlery
 
 public enum JewleryType 
     {                       
-        earring,        
+        earring = 0,    
+        ring = 1,
         bracelet,       
         necklace,       
-        diverse,
-        ring
+        diverse
     }                       
   
   

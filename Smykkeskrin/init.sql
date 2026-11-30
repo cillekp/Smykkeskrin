@@ -48,3 +48,9 @@ VALUES
     (N'Signetring i Sølv', N'Sølv', N'Lumen Jewelry', 1399.00, 1, N'/images/ring8.png', 1);
 
 GO
+
+INSERT INTO UserJewlery (UserId, JewleryId)
+VALUES
+    (1002, 1),
+    (1002, 2),
+    (1002, 3);
