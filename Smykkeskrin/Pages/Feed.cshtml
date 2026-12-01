@@ -5,22 +5,22 @@
 }
 
 <div class="container mt-4">
-    <h2>💍 Smykkeskrin Feed</h2>
-    <p class="text-muted">Se og del opslag med vores VIP-medlemmer.</p>
-
-    <hr />
-
-    <!-- Formular til at oprette et nyt opslag -->
-    <form method="post" class="mb-4">
-        <div class="form-group">
-            <label asp-for="NewDescription" class="form-label"><b>Nyt opslag i smykkeskrinet:</b></label>
-            <textarea asp-for="NewDescription" class="form-control" rows="3" placeholder="Skriv hvad du har på hjertet..."></textarea>
-            <span asp-validation-for="NewDescription" class="text-danger"></span>
+    <!-- Top-sektion med overskrift og VIP-knap -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>💍 VIP Feed</h2>
+            <p class="text-muted mb-0">Se og del opslag med vores VIP-medlemmer.</p>
         </div>
-        <button type="submit" class="btn btn-primary mt-2">Opret opslag</button>
-    </form>
+        <!-- Kun VIP kan se knappen og dermed oprette opslag -->
+        @if (Model.IsVip)
+        {
+            <a asp-page="/CreateFeed" class="btn btn-smykke-custom">
+                + Opret VIP-opslag
+            </a>
+        }
+    </div>
 
-    <hr />
+    <hr class="mb-4" />
 
     <!-- Visning af alle opslag i databasen -->
     @if (Model.Feeds != null && Model.Feeds.Any())
@@ -44,7 +44,7 @@
                             </div>
                         }
 
-                        <!-- Tekst og metadata -->
+                        <!-- Tekst og data -->
                         <div class="card-body d-flex flex-column">
                             <p class="card-text flex-grow-1">@feed.Description</p>
                             <div class="d-flex justify-content-between small mt-3 pt-2 border-top border-dark-subtle">
@@ -64,5 +64,4 @@
             Der er ikke oprettet nogen opslag i feedet endnu. Vær den første til at skrive noget!
         </div>
     }
-
 </div>

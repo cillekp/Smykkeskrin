@@ -1,0 +1,37 @@
+﻿@page
+@model Smykkeskrin.Pages.CreateFeedModel
+@{
+    ViewData["Title"] = "Opret VIP-opslag";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <div class="card smykke-card p-4 shadow-sm">
+        <h2 class="mb-3 text-black">💎 Opret nyt VIP-opslag</h2>
+        <p class="text-black-50 mb-4">Del dine tanker eller kreationer med de andre VIP-medlemmer i smykkeskrinet.</p>
+
+        @* Vores egen fejlbesked-boks, der viser fejl, hvis den ikke er tom *@
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="alert alert-danger" role="alert">
+                @Model.ErrorMessage
+            </div>
+        }
+
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="NewDescription" class="form-label fw-bold">Beskrivelse</label>
+                <textarea asp-for="NewDescription" class="form-control" rows="5" placeholder="Skriv din tekst her..."></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ImagePath" class="form-label fw-bold">Billede (valgfri)</label>
+                <input asp-for="ImagePath" class="form-control" placeholder="/images/smykke.jpg eller http..." />
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-4">
+                <a asp-page="/Feed" class="btn btn-secondary px-4">Annuller</a>
+                <button type="submit" class="btn btn-smykke-custom px-4">Gem og opret</button>
+            </div>
+        </form>
+    </div>
+</div>

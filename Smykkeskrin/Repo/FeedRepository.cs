@@ -12,7 +12,7 @@ namespace Smykkeskrin.Repo
 
         public FeedRepository(IConfiguration configuration)
         {
-            _connectionString = configuration.GetConnectionString("SmykkeskrinDB");
+            _connectionString = configuration.GetConnectionString("DefaultConnection");
         }
 
         public IEnumerable<Feed> GetAll()
