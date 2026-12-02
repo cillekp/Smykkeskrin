@@ -1,4 +1,5 @@
 @page
+@using Smykkeskrin.Model
 @model Smykkeskrin.Pages.CatalogJewlery
 
 @{
@@ -8,17 +9,51 @@
 <!DOCTYPE html>
 
 <html lang="en">
-<head>
-    <title>Bootstrap Example</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/smykker.css" asp-append-version="true" />
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-  
-</head>
 
+
+<div class ="d-flex flex-column flex-md-row justify-content-between align-items-md-end border-bottom border-dark pb-3 mb-5">
+    
+    <nav class="d-flex flex-wrap gap-4 mt-3 mt-md-0" style="position: relative; z-index: 10;">
+        <a asp-route-type=""
+           class="text-dark @(Model.SelectedType == null ? "fw-bold text-decoration-underline" : "text-decoration-none opacity-75")">
+            Alle
+        </a>
+
+        <a asp-route-type="@Jewlery.JewleryType.ring"
+           class="text-dark @(Model.SelectedType == Jewlery.JewleryType.ring ? "fw-bold text-decoration-underline" : "text-decoration-none opacity-75")">
+            Ringe
+        </a>
+
+        <a asp-route-type="@Jewlery.JewleryType.earring"
+           class="text-dark @(Model.SelectedType == Jewlery.JewleryType.earring ? "fw-bold text-decoration-underline" : "text-decoration-none opacity-75")">
+            Øreringe
+        </a>
+
+        <a asp-route-type="@Jewlery.JewleryType.necklace"
+           class="text-dark @(Model.SelectedType == Jewlery.JewleryType.necklace ? "fw-bold text-decoration-underline" : "text-decoration-none opacity-75")">
+            Halskæder
+        </a>
+
+        <a asp-route-type="@Jewlery.JewleryType.bracelet"
+           class="text-dark @(Model.SelectedType == Jewlery.JewleryType.bracelet ? "fw-bold text-decoration-underline" : "text-decoration-none opacity-75")">
+            Armbånd
+        </a>
+
+        <a asp-route-type="@Jewlery.JewleryType.diverse"
+           class="text-dark @(Model.SelectedType == Jewlery.JewleryType.diverse ? "fw-bold text-decoration-underline" : "text-decoration-none opacity-75")">
+            Diverse
+        </a>
+    </nav>
+    <button class="btn btn-link text-dark text-decoration-none d-inline-flex align-items-center gap-2 p-0" 
+            type="button" 
+            data-bs-toggle="offcanvas" 
+            data-bs-target="#filterPanel">
+        <span>Filtrér</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+        </svg>
+    </button>
+</div>
 
 
 <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
@@ -54,3 +89,74 @@
     }
 </div>
   
+  <div class="offcanvas offcanvas-end bg-white p-4" tabindex="-1" id="filterPanel" style="width: 320px;">
+    <div class="offcanvas-header px-0 pt-0">
+        <h5 class="offcanvas-title fw-normal" style="font-family: 'Georgia', serif;">Filtrér</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Luk"></button>
+    </div>
+
+    <div class="offcanvas-body px-0">
+        <form method="get">
+            @if (Model.SelectedType != null)
+            {
+                <input type="hidden" name="type" value="@Model.SelectedType" />
+            }
+
+            <!-- MATERIALE -->
+            <div class="border-bottom border-dark pb-2 mb-3">
+                <span style="font-family: 'Georgia', serif; font-size: 1.1rem;">Materiale</span>
+            </div>
+            <div class="mb-4">
+                <div class="form-check mb-2">
+                    <input class="form-check-input border-dark" type="checkbox" name="materials" value="Guld" id="matGuld"
+                           checked="@Model.SelectedMaterials.Contains("Guld")" />
+                    <label class="form-check-label" for="matGuld">Guld</label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input border-dark" type="checkbox" name="materials" value="Sølv" id="matSolv"
+                           checked="@Model.SelectedMaterials.Contains("Sølv")" />
+                    <label class="form-check-label" for="matSolv">Sølv</label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input border-dark" type="checkbox" name="materials" value="Perler" id="matPerler"
+                           checked="@Model.SelectedMaterials.Contains("Perler")" />
+                    <label class="form-check-label" for="matPerler">Perler</label>
+                </div>
+            </div>
+
+            <!-- MÆRKE -->
+            <div class="border-bottom border-dark pb-2 mb-3">
+                <span style="font-family: 'Georgia', serif; font-size: 1.1rem;">Mærke</span>
+            </div>
+            <div class="mb-4">
+                <div class="form-check mb-2">
+                    <input class="form-check-input border-dark" type="checkbox" name="brands" value="Pandora" id="brandPandora"
+                           checked="@Model.SelectedBrands.Contains("Pandora")" />
+                    <label class="form-check-label" for="brandPandora">Pandora</label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input border-dark" type="checkbox" name="brands" value="Maria Black" id="brandMariaBlack"
+                           checked="@Model.SelectedBrands.Contains("Maria Black")" />
+                    <label class="form-check-label" for="brandMariaBlack">Maria Black</label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input border-dark" type="checkbox" name="brands" value="Pernille Corydon" id="brandPernille"
+                           checked="@Model.SelectedBrands.Contains("Pernille Corydon")" />
+                    <label class="form-check-label" for="brandPernille">Pernille Corydon</label>
+                </div>
+            </div>
+
+            <!-- PRIS -->
+            <div class="border-bottom border-dark pb-2 mb-3">
+                <span style="font-family: 'Georgia', serif; font-size: 1.1rem;">Pris</span>
+            </div>
+            <div class="mb-5">
+                <label class="form-label small text-muted">Maks. pris (kr.)</label>
+                <input type="number" name="maxPrice" value="@Model.MaxPrice" class="form-control rounded-0 border-dark" placeholder="F.eks. 1500" />
+            </div>
+
+            <button type="submit" class="btn btn-taupe w-100 mb-2">Anvend filter</button>
+            <a asp-page="/CatalogJewlery" class="btn btn-outline-dark w-100 rounded-3">Nulstil filter</a>
+        </form>
+    </div>
+</div>

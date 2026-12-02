@@ -38,14 +38,14 @@ GO
 
 INSERT INTO Jewlery ( Name, Material, Brand, Price, IsActive, ImgPth, Type)
 VALUES
-    (N'Glat Guld Ring', N'Guld', N'Nordic Atelier', 1299.00, 1, N'/images/ring1.png', 1),
-    (N'Snoet Guld Ring', N'Guld', N'Nordic Atelier', 999.00, 1, N'/images/ring2.png', 1),
-    (N'Klassisk Sølv Ring', N'Sølv', N'Kyst & Form', 749.00, 1, N'/images/ring3.png', 1),
-    (N'Hamret Bred Sølv Ring', N'Sølv', N'Kyst & Form', 1149.00, 1, N'/images/ring4.png', 1),
-    (N'Minimalistisk Ring med Sten', N'Guld', N'Lumen Jewelry', 1499.00, 1, N'/images/ring5.png', 1),
-    (N'Børstet Sølv Ring', N'Sølv', N'Kyst & Form', 849.00, 1, N'/images/ring6.png', 1),
-    (N'Tynd Guld Ring', N'Guld', N'Nordic Atelier', 699.00, 1, N'/images/ring7.png', 1),
-    (N'Signetring i Sølv', N'Sølv', N'Lumen Jewelry', 1399.00, 1, N'/images/ring8.png', 1);
+    ('Glat Guld Ring', 'Guld', 'Nordic Atelier', 1299.00, 1, '/images/ring1.png', 1),
+    ('Snoet Guld Ring', 'Guld', 'Nordic Atelier', 999.00, 1, '/images/ring5.png', 1),
+    ('Klassisk Sølv Ring', 'Sølv', 'Kyst & Form', 749.00, 1, '/images/ring6.png', 1),
+    ('Hamret Bred Sølv Ring', 'Sølv', 'Kyst & Form', 1149.00, 1, '/images/ring7.png', 1),
+    ('Minimalistisk Ring med Sten', 'Guld', 'Lumen Jewelry', 1499.00, 1, '/images/ring2.png', 1),
+    ('Børstet Guld Ring', 'Guld', 'Kyst & Form', 849.00, 1, '/images/ring3.png', 1),
+    ('Tynd Guld Ring', 'Guld', 'Nordic Atelier', 699.00, 1, '/images/ring4.png', 1),
+    ('Signetring i Bronze', 'Bronze', 'Lumen Jewelry', 1399.00, 1, '/images/ring8.png', 1);
 
 GO
 
@@ -55,37 +55,31 @@ VALUES
     (1002, 2),
     (1002, 3);
 
-    --- Trines del i rækkefølge
 
-    CREATE TABLE feed (
-    postId INT IDENTITY(1,1) PRIMARY KEY,
-    description VARCHAR(MAX), --Frihed til tekster længere end 255 tegn
-    oprettelsesdato DATETIME2 NOT NULL, --Mere præcis date-info end datetime
-    brugerId INT NOT NULL,
-    CONSTRAINT FK_feed_Users FOREIGN KEY (brugerId) REFERENCES Users(Id)
-);
+GO
 
-CREATE TABLE Feedpostsmykke (
-    postId INT NOT NULL,
-    Jewleryid INT NOT NULL,
-    
-    -- Samlet PK, så det samme smykke ikke kan linkes dobbelt til det samme opslag
-    PRIMARY KEY (postId, Jewleryid),
-    
-    -- Fremmednøgle der peger på feed-tabel
-    CONSTRAINT FK_Feedpostsmykke_Feed FOREIGN KEY (postId) REFERENCES feed(postId),
-    
-    -- Fremmednøgle der peger på Jewlery-tabellen 
-    CONSTRAINT FK_Feedpostsmykke_Jewlery FOREIGN KEY (Jewleryid) REFERENCES Jewlery(Jewleryid)
-);
+INSERT INTO dbo.Jewlery (Name, Material, Brand, Price, IsActive, ImgPth, Type)
+VALUES
+    -- Ringe
+    ('Aurelia', 'Sølv', 'Nordic Atelier', 2499.00, 1, '/images/AureliaringS.png', 1),
+    ('Vesterhav', 'Sølv', 'Kyst & Form', 799.00, 1, '/images/VesterhavringS.png', 1),
+    ('Solstice', 'Forgyldt Sølv', 'Lumen Jewelry', 1199.00, 1, '/images/SolsticeringF.png', 1),
 
--- Mock data i feed-tabellen
--- OPRET BRUGER MED SAMME ID FØRST
-INSERT INTO feed (description, oprettelsesdato, brugerId) VALUES
-('Nyeste kollektion af håndlavede 18k guldringe er netop landet i værkstedet. Hvad synes I om detaljerne?', DATEADD(day, -5, GETDATE()), 2),
-('Sneak peek på næste måneds store samarbejde med en af Danmarks største mode-influencere. Gør jer klar!', DATEADD(day, -4, GETDATE()), 3),
-('Elsker processen med at forme det rå sølv om til fine, organiske former. Her er en lille smagsprøve på en ny halskæde.', DATEADD(day, -3, GETDATE()), 6),
-('Husk at deltage i vores store konkurrence på Instagram, hvor du kan vinde dit yndlingssmykke fra det digitale skrin!', DATEADD(day, -3, GETDATE()), 7),
-('Testing af ædelstene til et kommendeUnika-design. Safir eller smaragd? Hvad ville I vælge til et vedhæng?', DATEADD(day, -2, GETDATE()), 8),
-('Behind the scenes fra gårsdagens photoshoot med de nye øreringe. Solen skinnede perfekt på diamanterne!', DATEADD(day, -1, GETDATE()), 9),
-('Så blev den første prototype færdigpoleret og klar til godkendelse. Det her design har taget uger at perfektionere.', GETDATE(), 10);
+    -- Halskæder
+    ('Freja', 'Sølv & Perler', 'Kyst & Form', 649.00, 1, '/images/FrejaS.png', 3),
+    ('Eline', 'Guld', 'Nordic Atelier', 1899.00, 1, '/images/ElineG.png', 3),
+    ('Aether', 'Guld', 'Lumen Jewelry', 3299.00, 1, '/images/AetherG.png', 3),
+
+    -- Øreringe
+    ('Nova', 'Sølv', 'Lumen Jewelry', 599.00, 1, '/images/NovaS.png', 0),
+    ('Celeste', 'Guld', 'Nordic Atelier', 4499.00, 1, '/images/CelesteG.png', 0),
+    ('Siv', 'Sølv', 'Kyst & Form', 899.00, 1, '/images/SivS.png', 0),
+
+    -- Armbånd
+    ('Lyra', 'Sølv', 'Lumen Jewelry', 1499.00, 1, '/images/LyraS.png', 2),
+    ('Astrid', 'Guld', 'Nordic Atelier', 2799.00, 1, '/images/AstridG.png', 2),
+    ('Klit', 'Stål', 'Kyst & Form', 499.00, 1, '/images/KlitS.png', 2),
+
+    -- Vedhæng & Brocher
+    ('Selene', 'Guld', 'Lumen Jewelry', 449.00, 1, '/images/SeleneG.png', 4),
+    ('Flora', 'Sølv', 'Nordic Atelier', 949.00, 0, '/images/FloraS.png', 4);

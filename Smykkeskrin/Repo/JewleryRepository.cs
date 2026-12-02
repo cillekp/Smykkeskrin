@@ -14,10 +14,6 @@ public class JewleryRepository : IJewleryRepository
     {
         _connectionstring = configuration.GetConnectionString("DefaultConnection");
     }
-    public void AddJewleryToUser(Jewlery jewlery)
-    {
-        throw new NotImplementedException();
-    }
 
     public void AddJewlery(Jewlery jewlery)
     {

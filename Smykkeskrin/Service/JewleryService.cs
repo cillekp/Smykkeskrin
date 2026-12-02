@@ -90,7 +90,8 @@ public class JewleryService
 
     public void AddJewleryToUser(int userId, int jewelryId)
     {
-        throw new NotImplementedException();
+        // Eksempel: kald din repository-metode, der indsætter i UserJewlery
+        _jewleryRepository.AddJewleryToUser(userId, jewelryId);
     }
     public List<Jewlery> GetJewleryByUserId(int userId)
     {
@@ -101,7 +102,49 @@ public class JewleryService
     {
         _jewleryRepository.RemoveJewleryFromUser(userId, jewleryId);
     }
+
+    public List<Jewlery> GetAll()
+    {
+        throw new NotImplementedException();
+    }
     
+    public List<Jewlery> FilterJewlery(Jewlery.JewleryType? type, List<string>? materials, List<string>? brands, double? maxPrice)
+    {
+        List<Jewlery> allJewlery = _jewleryRepository.GetJewleries();
+        List<Jewlery> filteredResult = new List<Jewlery>();
+
+        foreach (Jewlery jewlery in allJewlery)
+        {
+            // 1. Tjek kategori (hvis en kategori er valgt, og smykket IKKE har den type -> spring over)
+            if (type != null && jewlery.Type != type)
+            {
+                continue;
+            }
+
+            // 2. Tjek materiale (hvis der er valgt materialer, og smykkets materiale IKKE er på listen -> spring over)
+            if (materials != null && materials.Count > 0 && !materials.Contains(jewlery.Material))
+            {
+                continue;
+            }
+
+            // 3. Tjek mærke (hvis der er valgt mærker, og smykkets mærke IKKE er på listen -> spring over)
+            if (brands != null && brands.Count > 0 && !brands.Contains(jewlery.Brand))
+            {
+                continue;
+            }
+
+            // 4. Tjek maks. pris (hvis der er valgt en pris, og smykket er dyrere -> spring over)
+            if (maxPrice != null && jewlery.Price > maxPrice.Value)
+            {
+                continue;
+            }
+
+            // Hvis smykket bestod alle tjek ovenfor, tilføjer vi det til resultatlisten!
+            filteredResult.Add(jewlery);
+        }
+
+        return filteredResult;
+    }
 }
    
     
