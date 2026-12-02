@@ -21,12 +21,12 @@ public class CatalogJewlery : PageModel
     
     public List<string> SelectedMaterials { get; set; } = new List<string>();
     public List<string> SelectedBrands { get; set; } = new List<string>();
-    public double MaxPrice { get; set; }
+    public double? MaxPrice { get; set; }
     
     
-    public void OnGet(Jewlery.JewleryType? type = null, List<string>? materials = null, List<string>? brands = null, double maxPrice = default )
+    public void OnGet(Jewlery.JewleryType? type = null, List<string>? materials = null, List<string>? brands = null, double? maxPrice = default )
     {
-        Jewleries = _jewleryService.GetAllJewleries();
+        Jewleries = _jewleryService.GetJewleries();
 
         SelectedType = type;
         
@@ -45,7 +45,7 @@ public class CatalogJewlery : PageModel
         // Hvis ingen filtre er valgt overhovedet, så hent bare alle smykker direkte!
         if (type == null && SelectedMaterials.Count == 0 && SelectedBrands.Count == 0 && maxPrice == null)
         {
-            Jewleries = _jewleryService.GetAllJewleries();
+            Jewleries = _jewleryService.GetJewleries();
         }
         else
         {
@@ -70,5 +70,7 @@ public class CatalogJewlery : PageModel
         // 4. Genindlæs katalog-siden (eller send dem til "Mit Skrin")
         return RedirectToPage();
     }
+    
+   
     
 }

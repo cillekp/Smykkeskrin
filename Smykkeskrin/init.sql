@@ -24,7 +24,14 @@ CREATE TABLE UserJewlery (
                              Jewleryid INT NOT NULL FOREIGN KEY REFERENCES Jewlery(Jewleryid) ON DELETE CASCADE,
                              PRIMARY KEY (UserId, Jewleryid)
 );
-GO
+CREATE TABLE feed (
+    postId INT IDENTITY(1,1) PRIMARY KEY,
+    Description VARCHAR(MAX) NULL, --Frihed til tekster længere end 255 tegn
+    CreatedOn DATETIME2 NOT NULL,  --Mere præcis date-info end datetime
+    UserId INT NOT NULL,
+    ImagePath NVARCHAR(MAX) NULL,
+    CONSTRAINT FK_feed_Users FOREIGN KEY (UserId) REFERENCES Users(Id)
+);
 
 INSERT INTO Users (FirstName, LastName, Username, Password, Email, PhoneNumber, UserRole)
 VALUES
@@ -32,7 +39,12 @@ VALUES
     ('Freja', 'Lindqvist', 'freja_design', 'Vip1234!', 'freja@guldsmed.dk', '22334455', 0),
     ('Kasper', 'Vestergaard', 'kasper_guld', 'Vip1234!', 'kasper@smykkekunst.dk', '33445566', 0),
     ('Sofie', 'Hansen', 'sofie_h', 'Bruger1234!', 'sofie@mail.dk', '44556677', 2),
-    ('Emma', 'Nielsen', 'emma_n', 'Bruger1234!', 'emma@mail.dk', NULL, 2);
+    ('Emma', 'Nielsen', 'emma_n', 'Bruger1234!', 'emma@mail.dk', NULL, 2),
+    ('Oliver', 'Møller', 'oliver_style', 'HypeKing99#', 'oliver@mollerstyle.dk', '30987654', 0),
+    ('Iben', 'Vang', 'vang_guld', 'GoldSmith2026$', 'iben@vangguld.dk', '40112233', 0),
+    ('Cecilie', 'Holm', 'holm_jewels', 'CecilieHolm*88', 'cecilie@holmjewels.dk', '50667788', 0),
+    ('Clara', 'Jensen', 'clara_sparkle', 'SparkleClara!1', 'clara@clarajensen.dk', '60554433', 0),
+    ('Hannah', 'Bruun', 'bruun_haandvaerk', 'HannahBruun#2', 'hannah@bruunhaandvaerk.dk', '70889900', 0);
 
 GO
 
@@ -83,3 +95,6 @@ VALUES
     -- Vedhæng & Brocher
     ('Selene', 'Guld', 'Lumen Jewelry', 449.00, 1, '/images/SeleneG.png', 4),
     ('Flora', 'Sølv', 'Nordic Atelier', 949.00, 0, '/images/FloraS.png', 4);
+
+
+
