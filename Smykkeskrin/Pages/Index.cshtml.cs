@@ -6,9 +6,9 @@ namespace Smykkeskrin.Pages;
 public class IndexModel : PageModel
 {
     
-    public string CardTitle { get; set; } = "Dit digitale smykkeskrin";
+    public string HeroTitle { get; set; } = "Dit digitale smykkeskrin";
     public void OnGet()
     {
-        CardTitle = "Dit Digitale Smykkeskrin";;
+        HeroTitle = "Dit Digitale Smykkeskrin";;
     }
 }

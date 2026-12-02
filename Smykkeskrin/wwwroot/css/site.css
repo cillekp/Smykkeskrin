@@ -170,6 +170,13 @@ body {
     color: #000000 !important;
 }
 
-.card-title {
+.hero-title {
     font-family: 'Agrandir', serif; font-size: 3.3rem;
+}
+
+
+footer {
+    position: static;
+    height: auto;
+    padding: 8px 0;
 }
