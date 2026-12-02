@@ -136,15 +136,27 @@ body {
 }
 
 /* VIP feed med inspiration fra Pinterest */
+
+/* Gør Georgia til standard for alle overskrifter og kort */
+h1, h2, h3, h4, h5, h6,
+.smykke-card,
+.btn-smykke-custom {
+    font-family: 'Georgia', serif;
+}
+
+/* Almindelig tekst også: */
+body {
+    font-family: 'Georgia', serif;
+}
+
 .smykke-card {
-    background-color: #9f856e !important; /* Den mørke farve */
+    background-color: #9f856e !important; 
     border: none;
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-    /* Sørg for at billederne fylder toppen pænt ud */
     .smykke-card .card-img-top {
         width: 100%;
         height: 240px;
@@ -153,7 +165,7 @@ body {
 
 /* Pladsholder-boks når et opslag ikke har et billede endnu */
 .card-img-placeholder {
-    background-color: #866d57; /* En dybere nuance af kort-farven til pladsholderen */
+    background-color: #866d57; 
     height: 240px;
     display: flex;
     align-items: center;
@@ -180,3 +192,20 @@ footer {
     height: auto;
     padding: 8px 0;
 }
+
+.btn-vip-opret {
+    background-color: #9f856e;
+    color: #1f1a17; /* Mørk tekst som på din mockup, eller skift til #ffffff hvis du vil have hvid tekst */
+    font-family: 'Georgia', serif;
+    border: none;
+    border-radius: 10px; /* Giver de bløde, afrundede hjørner fra mockuppen */
+    padding: 8px 18px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+    .btn-vip-opret:hover {
+        background-color: #8a725d; /* En anelse mørkere når musen kører henover */
+        color: #1f1a17;
+    }
