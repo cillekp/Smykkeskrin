@@ -22,9 +22,9 @@ namespace Smykkeskrin.Services
         }
 
         // Create post/feed
-        public Feed CreateFeed(string description, int userId)
+        public Feed CreateFeed(string description, int userId, string? imagePath)
         {
-            var user = _userRepository.GetUserById(userId); 
+            var user = _userRepository.GetUserById(userId);
 
             if (user == null)
             {
@@ -36,10 +36,11 @@ namespace Smykkeskrin.Services
                 throw new UnauthorizedAccessException("Kun brugere med VIP-status kan oprette opslag i feedet.");
             }
 
-            //Hvis brugeren er VIP, oprettes opslaget som normalt
+            // Hvis brugeren er VIP, oprettes opslaget inkl. det valgfri billede
             var feed = new Feed
             {
                 Description = description,
+                ImagePath = imagePath, 
                 CreatedOn = DateTime.Now,
                 UserId = userId
             };
