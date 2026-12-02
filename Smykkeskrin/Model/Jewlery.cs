@@ -39,9 +39,9 @@ public enum JewleryType
     {                       
         earring = 0,    
         ring = 1,
-        bracelet,       
-        necklace,       
-        diverse
+        bracelet = 2,       
+        necklace = 3,       
+        diverse = 4
     }                       
   
   
