@@ -1,4 +1,8 @@
-﻿<!DOCTYPE html>
+﻿@{
+    string currentPage = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+}
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     
@@ -12,49 +16,59 @@
 </head>
 <body>
 <header>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+    <nav class="navbar navbar-expand-sm navbar-light py-3 mb-4" style="background-color: #d5c1ac; border-bottom: 1px solid #c4ae97;">
         <div class="container">
             <a class="navbar-brand" asp-area="" asp-page="/Index">
-                <img src="~/images/logo.png" alt="Dit Digitale smykkeskrin" height="100" asp-append-version="true" />
+                <img src="~/images/logo.png" alt="Dit Digitale smykkeskrin" height="120" asp-append-version="true" style="mix-blend-mode: multiply;" />
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                     aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                <ul class="navbar-nav flex-grow-2 gap-8">
+            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-end">
+                <ul class="navbar-nav align-items-center gap-3 gap-lg-4" style="font-family: 'Georgia', serif; font-size: 1.05rem;">
                     <li class="nav-item">
-                        <a class="nav-link menu-link" asp-area="" asp-page="/Index">Velkommen</a>
+                        <a class="nav-link px-3 py-2 rounded-pill @(currentPage == "/Index" ? "text-white fw-normal" : "text-dark")" 
+                           style="@(currentPage == "/Index" ? "background-color: #9f856e;" : "")"
+                           asp-area="" asp-page="/Index">Velkommen</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link menu-link" asp-area="" asp-page="/Login">Login</a>
+                        <a class="nav-link px-3 py-2 rounded-pill @(currentPage == "/CatalogJewlery" ? "text-white fw-normal" : "text-dark")" 
+                           style="@(currentPage == "/CatalogJewlery" ? "background-color: #9f856e;" : "")"
+                           asp-area="" asp-page="/CatalogJewlery">Katalog</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link menu-link" asp-area="" asp-page="/MyJewelry">Mit smykkeskrin</a>
+                        <a class="nav-link px-3 py-2 rounded-pill @(currentPage == "/MyJewelry" ? "text-white fw-normal" : "text-dark")" 
+                           style="@(currentPage == "/MyJewelry" ? "background-color: #9f856e;" : "")"
+                           asp-area="" asp-page="/MyJewelry">Mit smykkeskrin</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link menu-link" asp-area="" asp-page="/CatalogJewlery">Katalog</a>
+                        <a class="nav-link px-3 py-2 rounded-pill @(currentPage == "/Feed" ? "text-white fw-normal" : "text-dark")" 
+                           style="@(currentPage == "/Feed" ? "background-color: #9f856e;" : "")"
+                           asp-area="" asp-page="/Feed">VIP Feed</a>
                     </li>
-                     <li class="nav-item">
-                     <a class="nav-link menu-link" asp-area="" asp-page="/Feed">VIP Feed</a>
-                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3 py-2 rounded-pill @(currentPage == "/Login" ? "text-white fw-normal" : "text-dark")" 
+                           style="@(currentPage == "/Login" ? "background-color: #9f856e;" : "")"
+                           asp-area="" asp-page="/Login">Log ind / Opret bruger </a>
+                    </li>
                     
                     
                 </ul>
             </div>
         </div>
     </nav>
-
 </header>
+
 <div class="container">
     <main role="main" class="pb-3">
         @RenderBody()
     </main>
 </div>
 
-<footer class="border-top footer text-muted">
-    <div class="container">
-        &copy; 2026 - Smykkeskrin - <a asp-area="" asp-page="/Privacy">Privacy</a>
+<footer class="border-top border-dark footer text-muted mt-5 py-3">
+    <div class="container small">
+        &copy; 2026 - Dit Digitale Smykkeskrin
     </div>
 </footer>
 
