@@ -13,7 +13,7 @@ VALUES
     ('Hannah', 'Bruun', 'bruun_haandvaerk', 'HannahBruun#2', 'hannah@bruunhaandvaerk.dk', '70889900', 0);
 
 
-INSERT INTO feed (description, oprettelsesdato, brugerId) VALUES
+INSERT INTO feed (description, CreatedOn, UserId,ImagePath) VALUES
 ('Nyeste kollektion af håndlavede 18k guldringe er netop landet i værkstedet. Hvad synes I om detaljerne?', DATEADD(day, -5, GETDATE()), 2),
 ('Sneak peek på næste måneds store samarbejde med en af Danmarks største mode-influencere. Gør jer klar!', DATEADD(day, -4, GETDATE()), 3),
 ('Elsker processen med at forme det rå sølv om til fine, organiske former. Her er en lille smagsprøve på en ny halskæde.', DATEADD(day, -3, GETDATE()), 6),
