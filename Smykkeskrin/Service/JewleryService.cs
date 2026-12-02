@@ -16,7 +16,7 @@ public class JewleryService
         _jewleryRepository = jewleryRepository;
     }
     
-    public List<Jewlery> GetAllJewleries()
+    public List<Jewlery> GetJewleries()
     {
         return _jewleryRepository.GetJewleries();
     }

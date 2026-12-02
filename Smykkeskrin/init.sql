@@ -83,3 +83,6 @@ VALUES
     -- Vedhæng & Brocher
     ('Selene', 'Guld', 'Lumen Jewelry', 449.00, 1, '/images/SeleneG.png', 4),
     ('Flora', 'Sølv', 'Nordic Atelier', 949.00, 0, '/images/FloraS.png', 4);
+
+
+

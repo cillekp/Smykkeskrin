@@ -169,3 +169,7 @@ body {
 .smykke-card strong {
     color: #000000 !important;
 }
+
+.card-title {
+    font-family: 'Agrandir', serif; font-size: 3.3rem;
+}
