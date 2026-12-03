@@ -1,0 +1,181 @@
+@page
+@model Smykkeskrin.Pages.MyProfileModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Min Profil";
+}
+<!DOCTYPE html>
+
+
+
+<div class="container py-5">
+    <div class="row g-5 align-items-start">
+        
+        <div class="col-lg-7">
+            <div class="card profil-card border-0 rounded-0 shadow-sm p-4 p-md-5">
+                <div class="card-body text-center">
+                    
+                    <!-- Stort rundt profil-ikon -->
+                    <div class="mb-3" style="color: #7c6756;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" fill="currentColor" class="bi bi-person-circle" viewBox="0 0 16 16">
+                            <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
+                            <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/>
+                        </svg>
+                    </div>
+
+                    <!-- Brugerens fulde navn (bruger <p> så globale h1/h3-regler ikke rammer det) -->
+                    <p class="fs-2 mb-4" style="font-family: Georgia, serif; color: #1c1c1c;">
+                        @Model.FullName
+                    </p>
+<div class="mx-auto text-start" style="max-width: 340px;">
+                <div class="row g-3 mb-3">
+                    <div class="col-6">
+                        <div class="profil-readonly">@Model.FirstName</div>
+                    </div>
+                    <div class="col-6">
+                        <div class="profil-readonly">@Model.LastName</div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="profil-readonly">@Model.Username</div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="profil-readonly">@Model.Email</div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="profil-readonly">@Model.PhoneNumber</div>
+                </div>
+
+                <div class="mb-4">
+                    <div class="profil-readonly">••••••••</div>
+                </div>
+
+                <!-- Knap der åbner modalen -->
+                <div class="text-center mt-4">
+                    <button type="button"
+                            class="btn px-4 py-2 rounded-3 text-uppercase"
+                            style="background-color: #9e8876; color: #1c1c1c; letter-spacing: 0.08em; font-family: Georgia, serif;"
+                            data-bs-toggle="modal"
+                            data-bs-target="#editProfileModal">
+                        Opdater oplysninger
+                    </button>
+
+                    <div class="mt-3">
+                        <a asp-page-handler="Delete" class="text-dark small text-decoration-underline">
+                            Slet konto
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- MODAL TIL REDIGERING AF OPLYSNINGER -->
+<div class="modal fade" id="editProfileModal" tabindex="-1" aria-labelledby="editProfileModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 p-3" style="background-color: #f3ece4;">
+            <div class="modal-header border-0">
+                <p class="modal-title fs-4 mb-0" id="editProfileModalLabel" style="font-family: Georgia, serif; color: #1c1c1c;">
+                    Opdater oplysninger
+                </p>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Luk"></button>
+            </div>
+
+            <form method="post">
+                <div class="modal-body text-start">
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label class="form-label small text-muted mb-1">Fornavn</label>
+                            <input asp-for="FirstName" class="form-control profil-input" />
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small text-muted mb-1">Efternavn</label>
+                            <input asp-for="LastName" class="form-control profil-input" />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small text-muted mb-1">Brugernavn</label>
+                        <input asp-for="Username" class="form-control profil-input" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small text-muted mb-1">E-mail</label>
+                        <input asp-for="Email" type="email" class="form-control profil-input" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small text-muted mb-1">Telefonnummer</label>
+                        <input asp-for="PhoneNumber" type="tel" class="form-control profil-input" />
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label small text-muted mb-1">Ny adgangskode (lad stå tom for at beholde nuværende)</label>
+                        <input asp-for="Password" type="password" class="form-control profil-input" />
+                    </div>
+                </div>
+
+                <div class="modal-footer border-0 justify-content-between">
+                    <button type="button" class="btn btn-outline-secondary rounded-3" data-bs-dismiss="modal">
+                        Annuller
+                    </button>
+                    <button type="submit"
+                            class="btn px-4 py-2 rounded-3 text-uppercase"
+                            style="background-color: #9e8876; color: #1c1c1c; letter-spacing: 0.08em; font-family: Georgia, serif;">
+                        Gem ændringer
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+                    
+                       
+
+        
+        <div class="col-lg-5 d-flex flex-column gap-4">
+
+            
+            <a asp-page="/MyJewelry" class="text-decoration-none">
+                <div class="card profil-nav-card border-0 rounded-4 p-4 text-white" style="min-height: 130px;">
+                    <div class="card-body">
+                        <p class="fs-4 text-uppercase mb-1" style="font-family: Georgia, serif; letter-spacing: 0.06em;">
+                            Mit smykkeskrin
+                        </p>
+                        <p class="mb-0" style="font-family: Georgia, serif; opacity: 0.9;">
+                            @Model.SavedJewelryCount @(Model.SavedJewelryCount == 1 ? "gemt smykke" : "gemte smykker")
+                        </p>
+                    </div>
+                </div>
+            </a>
+
+            
+            <a asp-page="/Feed" class="text-decoration-none">
+                <div class="card profil-nav-card border-0 rounded-4 p-4 text-white text-center d-flex justify-content-center" style="min-height: 190px;">
+                    <div class="card-body">
+                        <p class="fs-4 text-uppercase mb-0" style="font-family: Georgia, serif; letter-spacing: 0.08em;">
+                            VIP
+                        </p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Card 3: Admin Værktøj -->
+            <a asp-page="/CreateFeed" class="text-decoration-none">
+                <div class="card profil-nav-card border-0 rounded-4 p-4 text-white text-center d-flex justify-content-center" style="min-height: 120px;">
+                    <div class="card-body">
+                        <p class="fs-4 text-uppercase mb-0" style="font-family: Georgia, serif; letter-spacing: 0.06em;">
+                            Admin værktøj
+                        </p>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</div>
