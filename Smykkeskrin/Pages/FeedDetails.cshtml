@@ -1,0 +1,29 @@
+﻿@page "{id:int}"
+@model FeedDetailsModel
+@{
+    ViewData["Title"] = "Opslag Detaljer";
+}
+
+<div class="container mt-4" style="font-family: 'Georgia', serif;">
+    @if (Model.FeedItem != null)
+    {
+        <div class="card p-4 shadow-sm" style="background-color: #f4ebd0; border: none; border-radius: 15px;">
+            <h2>VIP Opslag</h2>
+            
+            @if (!string.IsNullOrEmpty(Model.FeedItem.ImagePath))
+            {
+                <img src="@Model.FeedItem.ImagePath" alt="Smykke billede" class="img-fluid rounded my-3" style="max-height: 400px; object-fit: cover;" />
+            }
+            
+            <p class="lead mt-3">@Model.FeedItem.Description</p>
+            
+            <div class="mt-4">
+                <a asp-page="/Feed" class="btn btn-secondary" style="background-color: #9f856e; border: none;">Tilbage til feed</a>
+            </div>
+        </div>
+            @if (Model.CanEdit)
+            {
+            <a asp-page="/EditFeed" asp-route-id="@Model.FeedItem.postId" class="btn-vip-opret mb-3">Rediger opslag</a>
+            }
+    }
+</div>

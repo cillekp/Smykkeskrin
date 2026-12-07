@@ -195,10 +195,10 @@ footer {
 
 .btn-vip-opret {
     background-color: #9f856e;
-    color: #1f1a17; /* Mørk tekst som på din mockup, eller skift til #ffffff hvis du vil have hvid tekst */
+    color: #1f1a17; /* Mørk tekst som på din mockup */
     font-family: 'Georgia', serif;
     border: none;
-    border-radius: 10px; /* Giver de bløde, afrundede hjørner fra mockuppen */
+    border-radius: 10px; /* bløde, afrundede hjørner */
     padding: 8px 18px;
     text-decoration: none;
     display: inline-block;
@@ -206,6 +206,6 @@ footer {
 }
 
     .btn-vip-opret:hover {
-        background-color: #8a725d; /* En anelse mørkere når musen kører henover */
+        background-color: #8a725d; /* mørkere når musen kører henover */
         color: #1f1a17;
     }

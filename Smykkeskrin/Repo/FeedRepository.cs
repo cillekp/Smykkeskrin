@@ -18,7 +18,7 @@ namespace Smykkeskrin.Repo
         public IEnumerable<Feed> GetAll()
         {
             var feeds = new List<Feed>();
-            // HER ER ÆNDRINGEN: Tilføjet INNER JOIN og u.Username
+            //Tilføjet INNER JOIN 
             string query = @"
             SELECT f.postId, f.Description, f.CreatedOn, f.UserId, u.Username, f.ImagePath 
             FROM feed f
@@ -59,7 +59,7 @@ namespace Smykkeskrin.Repo
             SELECT f.postId, f.Description, f.CreatedOn, f.UserId, u.Username, f.ImagePath 
             FROM feed f
             INNER JOIN Users u ON f.UserId = u.Id
-            ORDER BY f.CreatedOn DESC";
+            WHERE f.postId = @postId"; //Rigtigt opslag vises når vi klikker på opslag
 
             using (var connection = new SqlConnection(_connectionString))
             {

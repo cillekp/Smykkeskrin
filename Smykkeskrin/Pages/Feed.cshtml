@@ -44,6 +44,10 @@
                         <!-- Tekst og data -->
                         <div class="card-body d-flex flex-column">
                             <p class="card-text flex-grow-1">@feed.Description</p>
+                            <div class="mt-3">
+                                <a asp-page="/FeedDetails" asp-route-id="@feed.postId" class="btn-vip-opret w-100 text-center">Se detaljer</a>
+                            </div>
+
                             <div class="d-flex justify-content-between small mt-3 pt-2 border-top border-dark-subtle">
                                 <span>Oprettet af: <strong>@feed.UserName</strong></span>
                                 <span>@feed.CreatedOn.ToString("dd-MM-yyyy")</span>
