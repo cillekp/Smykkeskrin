@@ -100,5 +100,35 @@ VALUES
     ('Selene', 'Guld', 'Lumen Jewelry', 449.00, 1, '/images/SeleneG.png', 4),
     ('Flora', 'Sølv', 'Nordic Atelier', 949.00, 0, '/images/FloraS.png', 4);
 
+    -- Opdatér billeder i VIP feed
+    UPDATE Feed
+    SET ImagePath = '/images/feedpost1UserId2.png'
+    WHERE postId = 1;
 
+    UPDATE Feed
+    SET ImagePath = '/images/feedpost2UserId3.png'
+    WHERE postId = 2;
 
+    UPDATE Feed
+    SET ImagePath = '/images/feedpost3UserId6.png'
+    WHERE postId = 3;
+
+    
+    UPDATE Feed
+    SET ImagePath = '/images/feedpost4UserId7.png'
+    WHERE postId = 4;
+
+    
+    UPDATE Feed
+    SET ImagePath = '/images/feedpost5UserId8.png'
+    WHERE postId = 5;
+
+    
+    UPDATE Feed
+    SET ImagePath = '/images/feedpost6UserId9.png'
+    WHERE postId = 6;
+
+    
+    UPDATE Feed
+    SET ImagePath = '/images/feedpost7UserId10.png'
+    WHERE postId = 7;
