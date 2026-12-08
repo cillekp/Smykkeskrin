@@ -115,7 +115,7 @@ public class UserRepository : IUserRepository
     // update user 3
     public void UpdateUser(User user)
     {
-        string sql = " UPDATE user SET firstName = @FirstName, lastName = @LastName, userName = @UserName,  password = @Password, email = @Email, phoneNumber = @PhoneNumber, userRole = @UserRole WHERE id = @id";
+        string sql = " UPDATE user SET firstName = @FirstName, lastName = @LastName, userName = @UserName,  password = @Password, email = @Email, phoneNumber = @PhoneNumber WHERE id = @id";
         using (SqlConnection connection = new SqlConnection(_connectionstring))
         {
             using (SqlCommand command = new SqlCommand(sql, connection))
@@ -126,14 +126,27 @@ public class UserRepository : IUserRepository
                 command.Parameters.AddWithValue("@UserName", user.Username);
                 command.Parameters.AddWithValue("@Password", user.Password);
                 command.Parameters.AddWithValue("@Email", user.Email);
-                command.Parameters.AddWithValue("@PhoneNumber", user.PhoneNumber);
+                command.Parameters.AddWithValue("@PhoneNumber", user.PhoneNumber); 
+                
+                connection.Open();
+                command.ExecuteNonQuery();// igen vi vil ikke ha noget tilbage 
+            }
+        }
+    }
+    // update users role - 3
+    public void UpdateRole(User user)
+    {
+        string sql = " UPDATE user SET userRole = @UserRole WHERE id = @id";
+        using (SqlConnection connection = new SqlConnection(_connectionstring))
+        {
+            using (SqlCommand command = new SqlCommand(sql, connection))
+            {
                 command.Parameters.AddWithValue("@UserRole", (int)user.UserRole);
                 connection.Open();
                 command.ExecuteNonQuery();// igen vi vil ikke ha noget tilbage 
             }
         }
     }
-    
     
 
     public void DeleteUser(int id)

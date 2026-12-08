@@ -71,6 +71,17 @@ public class UserService
 
         _userRepository.UpdateUser(user);
     }
+
+    public void UpdateRole(User user)
+    {
+        User? existingUser = _userRepository.GetUserById(user.Id);
+        if (existingUser == null)
+        {
+            throw new Exception("Brugeren blev ikke fundet.");
+        }
+        _userRepository.UpdateRole(user);
+    }
+    
     
     public void DeleteUser(int id)
     {
