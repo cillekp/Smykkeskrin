@@ -1,0 +1,29 @@
+﻿@page "{id:int}"
+@model Smykkeskrin.Pages.EditFeedModel
+@{
+    ViewData["Title"] = "Rediger opslag";
+}
+
+<div class="container mt-4" style="font-family: 'Georgia', serif;">
+    <h2>Rediger opslag</h2>
+    <hr />
+
+    <form method="post">
+        <input type="hidden" asp-for="FeedItem.postId" />
+
+        <div class="mb-3">
+            <label asp-for="FeedItem.Description" class="form-label">Beskrivelse</label>
+            <textarea asp-for="FeedItem.Description" class="form-control" rows="4"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="FeedItem.ImagePath" class="form-label">Billedsti (URL eller /images/...)</label>
+            <input asp-for="FeedItem.ImagePath" class="form-control" />
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn-vip-opret">Gem ændringer</button>
+            <a asp-page="/FeedDetails" asp-route-id="@Model.FeedItem.postId" class="btn btn-secondary">Annuller</a>
+        </div>
+    </form>
+</div>

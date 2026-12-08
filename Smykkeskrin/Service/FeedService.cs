@@ -13,7 +13,7 @@ namespace Smykkeskrin.Services
     public class FeedService
     {
         private readonly IFeedRepository _feedRepository;
-        private readonly IUserRepository _userRepository; //Så vi også kan tjekke rollen på user
+        private readonly IUserRepository _userRepository; 
 
         public FeedService(IFeedRepository feedRepository, IUserRepository userRepository)
         {
@@ -60,7 +60,7 @@ namespace Smykkeskrin.Services
             return _feedRepository.GetById(id);
         }
 
-        // Update feed
+        // Update the feed
         public void UpdateFeed(int id, string description)
         {
             var feed = _feedRepository.GetById(id);

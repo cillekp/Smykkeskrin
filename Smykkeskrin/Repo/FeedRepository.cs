@@ -117,16 +117,15 @@ namespace Smykkeskrin.Repo
 
         public void Update(Feed feed)
         {
-            string query = "UPDATE feed SET Description = @Description, CreatedOn = @CreatedOn, UserId = @UserId WHERE postId = @postId";
+            string query = @"UPDATE feed SET Description = @Description, ImagePath = @ImagePath WHERE postId = @postId";
 
             using (var connection = new SqlConnection(_connectionString))
             {
                 using (var command = new SqlCommand(query, connection))
                 {
                     command.Parameters.AddWithValue("@postId", feed.postId);
-                    command.Parameters.AddWithValue("@Description", (object)feed.Description ?? DBNull.Value);
-                    command.Parameters.AddWithValue("@CreatedOn", feed.CreatedOn);
-                    command.Parameters.AddWithValue("@UserId", feed.UserId);
+                    command.Parameters.AddWithValue("@Description", (object)feed.Description ?? DBNull.Value);                 
+                    command.Parameters.AddWithValue("@ImagePath", (object?)feed.ImagePath ?? DBNull.Value);
 
                     connection.Open();
                     command.ExecuteNonQuery();
