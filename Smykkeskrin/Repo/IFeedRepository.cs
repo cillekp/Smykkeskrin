@@ -3,9 +3,9 @@ using Smykkeskrin.model;
 
 public interface IFeedRepository
 {
-    IEnumerable<Feed> GetAll();
-    Feed GetById(int id);
-    Feed Add(Feed feed);
-    void Update(Feed feed);
-    void Delete(int id);
+    IEnumerable<Feed> GetAllFeeds();
+    Feed GetFeedById(int id);
+    Feed CreateFeed(Feed feed);
+    void UpdateFeed(Feed feed);
+    void DeleteFeed(int id);
 }

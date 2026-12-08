@@ -15,7 +15,7 @@ namespace Smykkeskrin.Repo
             _connectionString = configuration.GetConnectionString("DefaultConnection");
         }
 
-        public IEnumerable<Feed> GetAll()
+        public IEnumerable<Feed> GetAllFeeds()
         {
             var feeds = new List<Feed>();
             //Tilføjet INNER JOIN 
@@ -51,7 +51,7 @@ namespace Smykkeskrin.Repo
             return feeds;
         }
 
-        public Feed GetById(int id)
+        public Feed GetFeedById(int id)
         {
             Feed feed = null;
             // HER ER ÆNDRINGEN OGSÅ: Tilføjet INNER JOIN her for en sikkerheds skyld
@@ -87,7 +87,7 @@ namespace Smykkeskrin.Repo
             return feed;
         }
 
-        public Feed Add(Feed feed)
+        public Feed CreateFeed(Feed feed)
         {
             if (feed.CreatedOn == default)
             {
@@ -115,7 +115,7 @@ namespace Smykkeskrin.Repo
             return feed;
         }
 
-        public void Update(Feed feed)
+        public void UpdateFeed(Feed feed)
         {
             string query = @"UPDATE feed SET Description = @Description, ImagePath = @ImagePath WHERE postId = @postId";
 
@@ -133,7 +133,7 @@ namespace Smykkeskrin.Repo
             }
         }
 
-        public void Delete(int id)
+        public void DeleteFeed(int id)
         {
             string query = "DELETE FROM feed WHERE postId = @postId";
 

@@ -26,7 +26,7 @@ namespace Smykkeskrin.Pages
                 RedirectToPage("/Feed");
             }
 
-            FeedItem = _feedRepository.GetById(id);
+            FeedItem = _feedRepository.GetFeedById(id);
             if (FeedItem == null)
             {
                 return NotFound();
@@ -47,7 +47,7 @@ namespace Smykkeskrin.Pages
                 return Page();
             }
 
-            _feedRepository.Update(FeedItem);
+            _feedRepository.UpdateFeed(FeedItem);
             return RedirectToPage("/FeedDetails", new { id = FeedItem.postId });
         }
 

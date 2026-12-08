@@ -25,5 +25,11 @@
             {
             <a asp-page="/EditFeed" asp-route-id="@Model.FeedItem.postId" class="btn-vip-opret mb-3">Rediger opslag</a>
             }
+            @if (Model.CanDelete)
+        {
+            <form method="post" asp-page-handler="Delete" asp-route-id="@Model.FeedItem.postId" class="d-inline">
+                <button type="submit" class="btn btn-danger">Slet opslag</button>
+            </form>
+        }
     }
 </div>

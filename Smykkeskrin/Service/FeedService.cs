@@ -45,36 +45,36 @@ namespace Smykkeskrin.Services
                 UserId = userId
             };
 
-            return _feedRepository.Add(feed);
+            return _feedRepository.CreateFeed(feed);
         }
 
         // Read (all feeds)
         public IEnumerable<Feed> GetAllFeeds()
         {
-            return _feedRepository.GetAll();
+            return _feedRepository.GetAllFeeds();
         }
 
         // Read (one feed)
         public Feed GetFeedById(int id)
         {
-            return _feedRepository.GetById(id);
+            return _feedRepository.GetFeedById(id);
         }
 
         // Update the feed
         public void UpdateFeed(int id, string description)
         {
-            var feed = _feedRepository.GetById(id);
+            var feed = _feedRepository.GetFeedById(id);
             if (feed != null)
             {
                 feed.Description = description;
-                _feedRepository.Update(feed);
+                _feedRepository.UpdateFeed(feed);
             }
         }
 
         // Delete
         public void DeleteFeed(int id)
         {
-            _feedRepository.Delete(id);
+            _feedRepository.DeleteFeed(id);
         }
     }
 }
