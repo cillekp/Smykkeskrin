@@ -90,6 +90,14 @@ public class JewleryService
 
     public void AddJewleryToUser(int userId, int jewelryId)
     {
+        List<Jewlery> existingJewlery = GetJewleryByUserId(userId);
+        foreach (Jewlery jew in existingJewlery)
+        {
+            if (jew.Jewleryid == jewelryId)
+            {
+                return;
+            }
+        }
         // Eksempel: kald din repository-metode, der indsætter i UserJewlery
         _jewleryRepository.AddJewleryToUser(userId, jewelryId);
     }

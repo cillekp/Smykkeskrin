@@ -1,19 +1,24 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Data.SqlClient;
 using Smykkeskrin.model;
+using Smykkeskrin.Service;
 
 namespace Smykkeskrin.Pages;
 
 public class MyProfileModel : PageModel
 {
+    private readonly UserService _userService;
     private readonly string _connectionString;
 
-    public MyProfileModel(IConfiguration configuration)
+    public MyProfileModel(UserService userService, IConfiguration configuration)
     {
+        _userService = userService;
         _connectionString = configuration.GetConnectionString("DefaultConnection") ?? string.Empty;
+        
     }
-
+    
     [BindProperty]
     public string FirstName { get; set; } = string.Empty;
 
@@ -135,6 +140,27 @@ public class MyProfileModel : PageModel
 
         return RedirectToPage();
     }
+
+
+    public IActionResult OnPostUpdateRole()
+    {
+        int? userid = HttpContext.Session.GetInt32("UserId");
+        if (userid == null)
+        {
+            return RedirectToPage("/Login");
+        }
+        var loggedInUser = _userService.GetUserById(userid.Value);
+        if (loggedInUser == null || loggedInUser.UserRole != model.User.Role.Admin)
+        {
+            return RedirectToPage("/Login");
+        }
+        
+        //_userService.UpdateRole(User); dont mind it den driller
+        
+        return RedirectToPage("/MyProfile");
+    }
+    
+    
 }
 
     
