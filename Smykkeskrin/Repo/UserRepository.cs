@@ -115,7 +115,7 @@ public class UserRepository : IUserRepository
     // update user 3
     public void UpdateUser(User user)
     {
-        string sql = " UPDATE user SET firstName = @FirstName, lastName = @LastName, userName = @UserName,  password = @Password, email = @Email, phoneNumber = @PhoneNumber WHERE id = @id";
+        string sql = " UPDATE users SET firstName = @FirstName, lastName = @LastName, userName = @UserName,  password = @Password, email = @Email, phoneNumber = @PhoneNumber WHERE id = @id";
         using (SqlConnection connection = new SqlConnection(_connectionstring))
         {
             using (SqlCommand command = new SqlCommand(sql, connection))
@@ -134,14 +134,15 @@ public class UserRepository : IUserRepository
         }
     }
     // update users role - 3
-    public void UpdateRole(User user)
+    public void UpdateRole(int id,  User.Role role)
     {
-        string sql = " UPDATE user SET userRole = @UserRole WHERE id = @id";
+        string sql = " UPDATE users SET userRole = @UserRole WHERE id = @id";
         using (SqlConnection connection = new SqlConnection(_connectionstring))
         {
             using (SqlCommand command = new SqlCommand(sql, connection))
             {
-                command.Parameters.AddWithValue("@UserRole", (int)user.UserRole);
+                command.Parameters.AddWithValue("@id", id); 
+                command.Parameters.AddWithValue("@UserRole", (int) role);
                 connection.Open();
                 command.ExecuteNonQuery();// igen vi vil ikke ha noget tilbage 
             }

@@ -72,14 +72,14 @@ public class UserService
         _userRepository.UpdateUser(user);
     }
 
-    public void UpdateRole(User user)
+    public void UpdateRole(int id, User.Role role)
     {
-        User? existingUser = _userRepository.GetUserById(user.Id);
+        User? existingUser = _userRepository.GetUserById(id);
         if (existingUser == null)
         {
             throw new Exception("Brugeren blev ikke fundet.");
         }
-        _userRepository.UpdateRole(user);
+        _userRepository.UpdateRole(id, role);
     }
     
     

@@ -7,7 +7,7 @@ public interface IUserRepository
 {
     void AddUser(User user);
     void UpdateUser(User user);
-    void UpdateRole(User user);
+    void UpdateRole(int id, User.Role role);
     
     List<User> GetAllUsers();
     User? GetUserById(int id);
