@@ -5,7 +5,7 @@ using Smykkeskrin.Repo;
 
 /// <summary>
 /// Opsummeret: DI fra IUserRepo så vi kan tjekke rollen på den user der vil oprette opslag samt validere, ellers kastes fejl
-/// der bruges IEnumerable i stedet for List fordi.. 
+/// der bruges IEnumerable i stedet for List fordi det er en in-memory liste der passer til LINQ
 /// </summary>
 
 namespace Smykkeskrin.Services
@@ -36,7 +36,7 @@ namespace Smykkeskrin.Services
                 throw new UnauthorizedAccessException("Kun brugere med VIP-status kan oprette opslag i feedet.");
             }
 
-            // Hvis brugeren er VIP, oprettes opslaget inkl. det valgfri billede
+            // Hvis brugeren er VIP, oprettes opslaget inkl. valgfri billede
             var feed = new Feed
             {
                 Description = description,
